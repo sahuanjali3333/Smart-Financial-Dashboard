@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mera Finance Tracker</title>
+    <style>
+        /* Professional CSS Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            background-color: #1a365d; /* Dark Professional Blue */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .upload-section {
+            border: 2px dashed #3182ce;
+            padding: 40px;
+            margin: 20px 0;
+            border-radius: 10px;
+            background-color: #ebf8ff;
+        }
+        .btn-upload {
+            background-color: #3182ce;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-upload:hover {
+            background-color: #2b6cb0;
+        }
+        h2 { color: #2d3748; }
+        p { color: #718096; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>💰 Personal Finance & Expense Tracker</h1>
+    </div>
+
+    <div class="container">
+        <h2>Apna Bank Statement Upload Karein</h2>
+        <p>Apne kharcho ko automatically track karein. Humara AI-powered system aapke data ko clean karke smart graphs banayega.</p>
+        
+        <div class="upload-section">
+            <form action="/" method="POST" enctype="multipart/form-data">
+                <input type="file" name="file" accept=".csv" required style="margin-bottom: 20px;">
+                <br>
+                <button type="submit" class="btn-upload">Analyze My Data 🚀</button>
+            </form>
+        </div>
+
+        <p style="font-size: 12px;"><i>*Aapka data 100% safe hai aur local system par process hota hai.</i></p>
+    </div>
+
+</body>
+</html>
