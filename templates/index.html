@@ -3,21 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mera Finance Tracker</title>
+    <title>Smart Finance Tracker</title>
     <style>
-        /* Professional CSS Styling */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f4f7f6;
             margin: 0;
             padding: 0;
+            position: relative;
         }
         .header {
-            background-color: #1a365d; /* Dark Professional Blue */
+            background-color: #1a365d;
             color: white;
             padding: 20px;
             text-align: center;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .lang-selector {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+        }
+        .lang-selector select {
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            cursor: pointer;
         }
         .container {
             max-width: 800px;
@@ -54,24 +66,58 @@
 </head>
 <body>
 
+    <div class="lang-selector">
+        <select id="languageDropdown" onchange="changeLanguage()">
+            <option value="en">🌐 English</option>
+            <option value="hi">🌐 हिंदी</option>
+        </select>
+    </div>
+
     <div class="header">
-        <h1>💰 Personal Finance & Expense Tracker</h1>
+        <h1 id="mainTitle">💰 Personal Finance & Expense Tracker</h1>
     </div>
 
     <div class="container">
-        <h2>Apna Bank Statement Upload Karein</h2>
-        <p>Apne kharcho ko automatically track karein. Humara AI-powered system aapke data ko clean karke smart graphs banayega.</p>
+        <h2 id="subTitle">Upload Your Bank Statement</h2>
+        <p id="desc">Automatically track your expenses. Our AI-powered system will clean your data and generate smart interactive graphs.</p>
         
         <div class="upload-section">
             <form action="/" method="POST" enctype="multipart/form-data">
                 <input type="file" name="file" accept=".csv" required style="margin-bottom: 20px;">
                 <br>
-                <button type="submit" class="btn-upload">Analyze My Data 🚀</button>
+                <button type="submit" class="btn-upload" id="btnText">Analyze My Data 🚀</button>
             </form>
         </div>
 
-        <p style="font-size: 12px;"><i>*Aapka data 100% safe hai aur local system par process hota hai.</i></p>
+        <p style="font-size: 12px;"><i id="footerText">*Your data is 100% safe and processed locally.</i></p>
     </div>
 
+    <script>
+        const translations = {
+            en: {
+                mainTitle: "💰 Personal Finance & Expense Tracker",
+                subTitle: "Upload Your Bank Statement",
+                desc: "Automatically track your expenses. Our AI-powered system will clean your data and generate smart interactive graphs.",
+                btnText: "Analyze My Data ",
+                footerText: "*Your data is 100% safe and processed locally."
+            },
+            hi: {
+                mainTitle: "💰 पर्सनल फाइनेंस और एक्सपेंस ट्रैकर",
+                subTitle: "अपना बैंक स्टेटमेंट अपलोड करें",
+                desc: "अपने खर्चों को ऑटोमेटिकली ट्रैक करें। हमारा AI सिस्टम आपके डेटा को क्लीन करके स्मार्ट ग्राफ़ बनाएगा।",
+                btnText: "डेटा एनालाइज़ करें ",
+                footerText: "*आपका डेटा 100% सुरक्षित है और लोकल सिस्टम पर प्रोसेस होता है।"
+            }
+        };
+
+        function changeLanguage() {
+            let lang = document.getElementById("languageDropdown").value;
+            document.getElementById("mainTitle").innerText = translations[lang].mainTitle;
+            document.getElementById("subTitle").innerText = translations[lang].subTitle;
+            document.getElementById("desc").innerText = translations[lang].desc;
+            document.getElementById("btnText").innerText = translations[lang].btnText;
+            document.getElementById("footerText").innerText = translations[lang].footerText;
+        }
+    </script>
 </body>
 </html>
